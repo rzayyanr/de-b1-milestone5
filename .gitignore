@@ -1,0 +1,24 @@
+# Data mentah dan hasil antar-tahap tidak masuk repositori
+data/raw/
+data/quarantine/
+data/warehouse/
+
+# Kredensial dan konfigurasi lokal
+credentials/*.json
+credentials/*.pem
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Prefect lokal
+.prefect/
+
+# Sistem operasi dan editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
