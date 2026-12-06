@@ -1,145 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Arial, Helvetica, sans-serif">
-  <defs>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#16233A" stroke-width="0.5"/>
-    </pattern>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#A6BAD4"/>
-    </marker>
-  </defs>
-
-  <!-- latar -->
-  <rect width="1600" height="900" fill="#0B1220"/>
-  <rect width="1600" height="900" fill="url(#grid)"/>
-
-  <!-- judul -->
-  <text x="64" y="62" font-size="28" font-weight="bold" fill="#E7EEF8">Arsitektur Pipeline End-to-End: OULAD Academic Data Platform</text>
-  <text x="64" y="90" font-size="12.5" fill="#8FA6C4">Orkestrasi Prefect di dalam Docker, dari empat berkas CSV sampai dashboard Looker Studio, dengan gerbang mutu dan jalur karantina</text>
-
-  <!-- banner orkestrasi -->
-  <rect x="64" y="112" width="1472" height="64" rx="10" fill="#0E1A2B" stroke="#22D3EE" stroke-opacity="0.55"/>
-  <text x="86" y="140" font-size="14" font-weight="bold" fill="#22D3EE">Prefect 3.1.12 · flow OULAD_Academic_End_to_End_Pipeline</text>
-  <text x="86" y="159" font-size="11.5" fill="#9FB4CF">4 task berurutan · retry otomatis · deployment oulad-end-to-end-m5 · cron 0 */6 * * * (setiap 6 jam)</text>
-  <text x="1516" y="147" font-size="10" fill="#22D3EE" text-anchor="end" letter-spacing="1.4">ORCHESTRATION</text>
-
-  <!-- sumber -->
-  <rect x="64" y="204" width="250" height="330" rx="10" fill="#101B2D" stroke="#94A3B8" stroke-opacity="0.75"/>
-  <text x="84" y="230" font-size="10.5" fill="#94A3B8" letter-spacing="1.2">SUMBER DATA</text>
-  <text x="84" y="256" font-size="14" font-weight="bold" fill="#E7EEF8">4 CSV OULAD</text>
-  <text x="84" y="276" font-size="10.5" fill="#8FA6C4">CC BY 4.0 · data/source/</text>
-  <text x="84" y="308" font-size="10.5" fill="#C9D7E8">studentAssessment</text>
-  <text x="294" y="308" font-size="10.5" fill="#8FA6C4" text-anchor="end">173.912</text>
-  <text x="84" y="330" font-size="10.5" fill="#C9D7E8">studentInfo</text>
-  <text x="294" y="330" font-size="10.5" fill="#8FA6C4" text-anchor="end">32.593</text>
-  <text x="84" y="352" font-size="10.5" fill="#C9D7E8">assessments</text>
-  <text x="294" y="352" font-size="10.5" fill="#8FA6C4" text-anchor="end">206</text>
-  <text x="84" y="374" font-size="10.5" fill="#C9D7E8">courses</text>
-  <text x="294" y="374" font-size="10.5" fill="#8FA6C4" text-anchor="end">22</text>
-  <line x1="84" y1="392" x2="294" y2="392" stroke="#24344C" stroke-width="1"/>
-  <text x="84" y="414" font-size="10.5" fill="#8FA6C4">tanpa layanan eksternal,</text>
-  <text x="84" y="432" font-size="10.5" fill="#8FA6C4">cukup berkas lokal</text>
-  <text x="84" y="464" font-size="10" fill="#6F87A6">Tidak dipakai:</text>
-  <text x="84" y="482" font-size="10" fill="#6F87A6">studentVle (10,6 juta baris)</text>
-
-  <!-- panah sumber ke task 1 -->
-  <line x1="314" y1="298" x2="364" y2="298" stroke="#A6BAD4" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- batas docker -->
-  <rect x="352" y="204" width="640" height="330" rx="12" fill="#0C1727" stroke="#22D3EE" stroke-opacity="0.45" stroke-dasharray="8 6"/>
-  <text x="372" y="228" font-size="10.5" fill="#22D3EE" letter-spacing="1.2">DOCKER COMPOSE</text>
-  <text x="372" y="246" font-size="10" fill="#6F87A6">prefect-server :4200 · pipeline-runner · task 1–3</text>
-
-  <!-- task 1 -->
-  <rect x="372" y="262" width="600" height="72" rx="8" fill="#0F2033" stroke="#34D399" stroke-opacity="0.85"/>
-  <text x="392" y="288" font-size="13.5" font-weight="bold" fill="#E7EEF8">1 · Ingesti ke zona raw</text>
-  <text x="392" y="309" font-size="11" fill="#9FB4CF">validasi 4 berkas dan kolom wajib · batch id · _manifest.json</text>
-  <text x="392" y="325" font-size="11" fill="#9FB4CF">baris skor rusak dipisah ke data/quarantine/</text>
-  <text x="952" y="288" font-size="10" fill="#34D399" text-anchor="end">retry 3×</text>
-
-  <!-- panah 1 ke 2 -->
-  <line x1="672" y1="334" x2="672" y2="348" stroke="#A6BAD4" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- task 2 -->
-  <rect x="372" y="352" width="600" height="72" rx="8" fill="#141B33" stroke="#A78BFA" stroke-opacity="0.85"/>
-  <text x="392" y="378" font-size="13.5" font-weight="bold" fill="#E7EEF8">2 · Transformasi dan masking</text>
-  <text x="392" y="399" font-size="11" fill="#9FB4CF">cleansing M3 · star schema 1 fakta + 3 dimensi · is_late, weighted_score</text>
-  <text x="392" y="415" font-size="11" fill="#9FB4CF">id_student menjadi STU_ + 8 hex SHA-256, key table hanya lokal</text>
-  <text x="952" y="378" font-size="10" fill="#A78BFA" text-anchor="end">M3 + M4</text>
-
-  <!-- panah 2 ke 3 -->
-  <line x1="672" y1="424" x2="672" y2="438" stroke="#A6BAD4" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- task 3 -->
-  <rect x="372" y="442" width="600" height="72" rx="8" fill="#1F1A14" stroke="#FBBF24" stroke-opacity="0.85"/>
-  <text x="392" y="468" font-size="13.5" font-weight="bold" fill="#E7EEF8">3 · Gerbang mutu data</text>
-  <text x="392" y="489" font-size="11" fill="#9FB4CF">14 pemeriksaan: PK, grain, 4 FK, NaN, skor 0–100, is_late, weighted_score</text>
-  <text x="392" y="505" font-size="11" fill="#9FB4CF">satu saja FAIL, tahap muat tidak dijalankan</text>
-  <text x="952" y="468" font-size="10" fill="#FBBF24" text-anchor="end">gate</text>
-
-  <!-- panah gerbang ke dua tujuan muat -->
-  <polyline points="974,470 1002,470 1002,312 1046,312" fill="none" stroke="#A6BAD4" stroke-width="2" marker-end="url(#arrow)"/>
-  <polyline points="974,486 1016,486 1016,447 1046,447" fill="none" stroke="#A6BAD4" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- pemuatan -->
-  <rect x="1032" y="204" width="264" height="330" rx="12" fill="#0C1727" stroke="#A78BFA" stroke-opacity="0.45"/>
-  <text x="1052" y="228" font-size="10.5" fill="#A78BFA" letter-spacing="1.2">PEMUATAN (M4)</text>
-  <text x="1052" y="246" font-size="10" fill="#6F87A6">tasks_load.py · runner yang sama</text>
-
-  <rect x="1052" y="262" width="224" height="100" rx="8" fill="#141B33" stroke="#A78BFA" stroke-opacity="0.8"/>
-  <text x="1072" y="288" font-size="12.5" font-weight="bold" fill="#E7EEF8">SQLite DWH</text>
-  <text x="1072" y="308" font-size="10.5" fill="#9FB4CF">oulad_dwh.db</text>
-  <text x="1072" y="326" font-size="10.5" fill="#9FB4CF">4 tabel · 173.912 fakta</text>
-  <text x="1072" y="344" font-size="10" fill="#6F87A6">map RBAC: advisor, lecturer</text>
-
-  <rect x="1052" y="392" width="224" height="110" rx="8" fill="#14202E" stroke="#FBBF24" stroke-opacity="0.8"/>
-  <text x="1072" y="418" font-size="12.5" font-weight="bold" fill="#E7EEF8">Google Sheets</text>
-  <text x="1072" y="438" font-size="10.5" fill="#9FB4CF">4 spreadsheet</text>
-  <text x="1072" y="456" font-size="10.5" fill="#9FB4CF">sinkron per 25.000 baris</text>
-  <text x="1072" y="474" font-size="10" fill="#6F87A6">retry 2× · dilewati bila</text>
-  <text x="1072" y="490" font-size="10" fill="#6F87A6">kredensial belum dipasang</text>
-
-  <!-- panah sheets ke dashboard -->
-  <line x1="1276" y1="447" x2="1346" y2="447" stroke="#A6BAD4" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- dashboard -->
-  <rect x="1352" y="262" width="184" height="190" rx="10" fill="#0F2536" stroke="#22D3EE" stroke-opacity="0.8"/>
-  <text x="1372" y="288" font-size="12.5" font-weight="bold" fill="#E7EEF8">LOOKER STUDIO</text>
-  <text x="1372" y="308" font-size="10.5" fill="#9FB4CF">3 laporan per peran</text>
-  <text x="1372" y="324" font-size="10.5" fill="#9FB4CF">Dekan · Dosen · Wali</text>
-  <text x="1372" y="340" font-size="9.5" fill="#6F87A6">sumber: Google Sheets</text>
-  <line x1="1372" y1="350" x2="1516" y2="350" stroke="#24344C" stroke-width="1"/>
-  <text x="1372" y="368" font-size="10" fill="#6F87A6">KPI di dashboard</text>
-  <text x="1372" y="388" font-size="11.5" fill="#E7EEF8">23.369 mahasiswa</text>
-  <text x="1372" y="405" font-size="11.5" fill="#E7EEF8">75,72 rata-rata</text>
-  <text x="1372" y="422" font-size="11.5" fill="#E7EEF8">57,67% pass</text>
-  <text x="1372" y="439" font-size="11.5" fill="#E7EEF8">30,01% late</text>
-
-  <!-- panel kegagalan -->
-  <rect x="64" y="560" width="700" height="150" rx="10" fill="#1A1220" stroke="#FB7185" stroke-opacity="0.5"/>
-  <text x="84" y="586" font-size="10.5" fill="#FB7185" letter-spacing="1.2">JALUR KEGAGALAN</text>
-  <circle cx="90" cy="606" r="2.5" fill="#FB7185"/>
-  <text x="102" y="610" font-size="10.5" fill="#C9D7E8">Sumber hilang: retry 3× lalu gagal dengan pesan jelas</text>
-  <circle cx="90" cy="632" r="2.5" fill="#FB7185"/>
-  <text x="102" y="636" font-size="10.5" fill="#C9D7E8">Skor bukan angka: 5 baris dipindah ke data/quarantine/</text>
-  <circle cx="90" cy="658" r="2.5" fill="#FB7185"/>
-  <text x="102" y="662" font-size="10.5" fill="#C9D7E8">Nilai di luar rentang: gerbang mutu memblokir publikasi</text>
-  <circle cx="90" cy="684" r="2.5" fill="#FB7185"/>
-  <text x="102" y="688" font-size="10.5" fill="#C9D7E8">Kredensial Sheets kosong: sinkron di-skip, SQLite tetap jalan</text>
-
-  <!-- panel artefak -->
-  <rect x="792" y="560" width="744" height="150" rx="10" fill="#0F1B2E" stroke="#94A3B8" stroke-opacity="0.45"/>
-  <text x="812" y="586" font-size="10.5" fill="#94A3B8" letter-spacing="1.2">ARTEFAK PER RUN</text>
-  <text x="812" y="612" font-size="10.5" fill="#C9D7E8">data/raw/batch_&lt;timestamp&gt;/ + _manifest.json</text>
-  <text x="812" y="636" font-size="10.5" fill="#C9D7E8">data/warehouse/dq_report.csv · oulad_dwh.db · 4 CSV final</text>
-  <text x="812" y="660" font-size="10.5" fill="#C9D7E8">docs/test_evidence/: runs hijau, retry, karantina, stress test</text>
-  <text x="812" y="686" font-size="10" fill="#6F87A6">Bukti angka: 14/14 PASS · 173.912 baris fakta · 0 error</text>
-
-  <!-- jejak milestone -->
-  <rect x="64" y="736" width="1472" height="72" rx="10" fill="#0B1728" stroke="#22D3EE" stroke-opacity="0.25"/>
-  <text x="84" y="762" font-size="10" fill="#22D3EE" letter-spacing="1.2">JEJAK MILESTONE</text>
-  <text x="84" y="788" font-size="11" fill="#9FB4CF">M1 arsitektur dan prototipe · M2 ingest dan data lake · M3 star schema · M4 dashboard dan tata kelola · <tspan fill="#22D3EE" font-weight="bold">M5 orkestrasi, uji, dokumentasi</tspan></text>
-
-  <!-- footer -->
-  <text x="64" y="860" font-size="10" fill="#5C7391">Data Engineering · Kelompok B1 · Sistem Informasi UPNVJ · Desember 2026</text>
-  <text x="1536" y="860" font-size="10" fill="#5C7391" text-anchor="end">Satu perintah, satu jadwal, satu sumber kebenaran angka</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720" viewBox="0 0 1600 720">
+<rect width="1600" height="720" fill="#FFFFFF"/>
+<text x="56" y="52" font-family="Times New Roman" font-size="20" font-weight="bold" fill="#000000">Arsitektur Pipeline End-to-End Sistem Informasi Akademik (M1-M5)</text>
+<text x="56" y="76" font-family="Times New Roman" font-size="12" fill="#555555">Data Engineering Kelompok B1, dataset OULAD</text>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#333333"/></marker></defs>
+<path d="M 292 208 L 352 208.0" fill="none" stroke="#333333" stroke-width="1.4" marker-end="url(#ah)"/>
+<path d="M 606.0 264 L 606.0 300" fill="none" stroke="#333333" stroke-width="1.4" marker-end="url(#ah)"/>
+<path d="M 606.0 408 L 606.0 444" fill="none" stroke="#333333" stroke-width="1.4" marker-end="url(#ah)"/>
+<path d="M 860 498.0 L 886 490 L 886 264 L 1046.0 208" fill="none" stroke="#333333" stroke-width="1.4" marker-end="url(#ah)"/>
+<path d="M 860 498.0 L 904 512 L 904 428 L 1046.0 372" fill="none" stroke="#333333" stroke-width="1.4" marker-end="url(#ah)"/>
+<path d="M 1160 428.0 L 1180 428 L 1180 348 L 1334.0 250" fill="none" stroke="#333333" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="56" y="122" width="236" height="396" fill="none" stroke="#999999" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="66" y="162" font-family="Times New Roman" font-size="12" font-weight="bold" fill="#333333">Sumber Data (M1, M2)</text>
+<rect x="72" y="176" width="204" height="68" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.2"/>
+<text x="84" y="202" font-family="Times New Roman" font-size="13" font-weight="bold" fill="#000000">studentAssessment.csv</text>
+<text x="84" y="221" font-family="Times New Roman" font-size="11.5" fill="#333333">173.912 baris</text>
+<rect x="72" y="254" width="204" height="68" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.2"/>
+<text x="84" y="280" font-family="Times New Roman" font-size="13" font-weight="bold" fill="#000000">studentInfo.csv</text>
+<text x="84" y="299" font-family="Times New Roman" font-size="11.5" fill="#333333">32.593 baris</text>
+<rect x="72" y="332" width="204" height="68" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.2"/>
+<text x="84" y="358" font-family="Times New Roman" font-size="13" font-weight="bold" fill="#000000">assessments.csv</text>
+<text x="84" y="377" font-family="Times New Roman" font-size="11.5" fill="#333333">206 baris</text>
+<rect x="72" y="410" width="204" height="68" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.2"/>
+<text x="84" y="436" font-family="Times New Roman" font-size="13" font-weight="bold" fill="#000000">courses.csv</text>
+<text x="84" y="455" font-family="Times New Roman" font-size="11.5" fill="#333333">22 baris</text>
+<rect x="332" y="110" width="548" height="520" fill="none" stroke="#999999" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="344" y="134" font-family="Times New Roman" font-size="12" font-weight="bold" fill="#333333">Docker Compose (M5): Prefect 3.1.12</text>
+<rect x="352" y="152" width="508" height="112" fill="#D5E8D4" stroke="#82B366" stroke-width="1.2"/>
+<text x="364" y="178" font-family="Times New Roman" font-size="13" font-weight="bold" fill="#000000">1. Ingesti ke zona raw</text>
+<text x="364" y="197" font-family="Times New Roman" font-size="11.5" fill="#333333">Validasi 4 berkas dan kolom wajib</text>
+<text x="364" y="214" font-family="Times New Roman" font-size="11.5" fill="#333333">Batch id dan _manifest.json</text>
+<text x="364" y="231" font-family="Times New Roman" font-size="11.5" fill="#333333">Baris rusak ke data/quarantine/</text>
+<text x="364" y="248" font-family="Times New Roman" font-size="11.5" fill="#333333">Retry 3 kali bila gagal</text>
+<rect x="352" y="300" width="508" height="108" fill="#E1D5E7" stroke="#9673A6" stroke-width="1.2"/>
+<text x="364" y="326" font-family="Times New Roman" font-size="13" font-weight="bold" fill="#000000">2. Transformasi dan masking</text>
+<text x="364" y="345" font-family="Times New Roman" font-size="11.5" fill="#333333">Cleansing data (aturan M3)</text>
+<text x="364" y="362" font-family="Times New Roman" font-size="11.5" fill="#333333">Star schema: 1 fakta + 3 dimensi</text>
+<text x="364" y="379" font-family="Times New Roman" font-size="11.5" fill="#333333">id_student menjadi STU_ + SHA-256</text>
+<rect x="352" y="444" width="508" height="108" fill="#FFF2CC" stroke="#D6B656" stroke-width="1.2"/>
+<text x="364" y="470" font-family="Times New Roman" font-size="13" font-weight="bold" fill="#000000">3. Gerbang mutu data</text>
+<text x="364" y="489" font-family="Times New Roman" font-size="11.5" fill="#333333">14 pemeriksaan: kunci, relasi, NaN, rentang 0-100</text>
+<text x="364" y="506" font-family="Times New Roman" font-size="11.5" fill="#333333">Satu FAIL: muat dan publikasi tidak dijalankan</text>
+<rect x="916" y="170" width="260" height="340" fill="none" stroke="#999999" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="928" y="194" font-family="Times New Roman" font-size="12" font-weight="bold" fill="#333333">Pemuatan (M4)</text>
+<rect x="932" y="208" width="228" height="112" fill="#FFE6CC" stroke="#D79B00" stroke-width="1.2"/>
+<text x="944" y="234" font-family="Times New Roman" font-size="13" font-weight="bold" fill="#000000">SQLite DWH</text>
+<text x="944" y="253" font-family="Times New Roman" font-size="11.5" fill="#333333">oulad_dwh.db</text>
+<text x="944" y="270" font-family="Times New Roman" font-size="11.5" fill="#333333">1 tabel fakta + 3 dimensi</text>
+<text x="944" y="287" font-family="Times New Roman" font-size="11.5" fill="#333333">173.912 baris fakta</text>
+<rect x="932" y="372" width="228" height="112" fill="#D5E8D4" stroke="#82B366" stroke-width="1.2"/>
+<text x="944" y="398" font-family="Times New Roman" font-size="13" font-weight="bold" fill="#000000">Google Sheets</text>
+<text x="944" y="417" font-family="Times New Roman" font-size="11.5" fill="#333333">4 spreadsheet</text>
+<text x="944" y="434" font-family="Times New Roman" font-size="11.5" fill="#333333">Sinkron per 25.000 baris</text>
+<rect x="1224" y="250" width="220" height="196" fill="#F8CECC" stroke="#B85450" stroke-width="1.2"/>
+<text x="1236" y="276" font-family="Times New Roman" font-size="13" font-weight="bold" fill="#000000">Looker Studio</text>
+<text x="1236" y="295" font-family="Times New Roman" font-size="11.5" fill="#333333">Membaca Google Sheets</text>
+<text x="1236" y="312" font-family="Times New Roman" font-size="11.5" fill="#333333">3 laporan: Dekan, Dosen, Wali</text>
+<text x="1236" y="346" font-family="Times New Roman" font-size="11.5" fill="#333333">KPI: 23.369 mahasiswa</text>
+<text x="1236" y="363" font-family="Times New Roman" font-size="11.5" fill="#333333">Rata-rata 75,72</text>
+<text x="1236" y="380" font-family="Times New Roman" font-size="11.5" fill="#333333">Pass 57,67%, late 30,01%</text>
+<text x="866" y="486" font-family="Times New Roman" font-size="10" font-weight="bold" fill="#2E7D32">PASS</text>
+<text x="56" y="680" font-family="Times New Roman" font-size="11.5" fill="#333333">Catatan: kegagalan ingestion memicu retry 3 kali, baris rusak dipindah ke data/quarantine/, dan kegagalan gerbang mutu memblokir publikasi ke dashboard.</text>
 </svg>
