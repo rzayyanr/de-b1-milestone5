@@ -60,7 +60,7 @@ de-b1-milestone5/
   docs/
     architecture.md       dokumen arsitektur dan keputusan teknis
     runbook-demo.md       langkah demo dan antisipasi pertanyaan
-    diagram/              diagram arsitektur M1-M5 (PNG, SVG, .drawio, sumber HTML)
+    diagram/              diagram arsitektur M1-M5 (PNG hasil ekspor dan berkas .drawio)
     test_evidence/        tangkapan layar hasil uji Orang 2
   data/
     source/               4 CSV OULAD yang dipakai pipeline
